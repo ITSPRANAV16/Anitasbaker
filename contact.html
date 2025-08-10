@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us • Anita's Pure Vegetarian Bakers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Rubik:wght@400;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+  /* Base Styles */
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: 'Rubik', sans-serif;
+    background: linear-gradient(135deg, #fffaf2 0%, #ffefd6 50%, #fff8e1 100%);
+    color: #333;
+    line-height: 1.6;
+    padding-top: 90px;
+    min-height: 100vh;
+  }
+  
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* Header */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+    padding: 14px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  header img {
+    height: 50px;
+    border-radius: 8px;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.1));
+  }
+
+  .brand-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand-name {
+    font: 400 2rem 'Great Vibes', cursive;
+    color: #8B4513;
+    line-height: 1;
+  }
+
+  .veg-badge {
+    background: linear-gradient(135deg, #1B5E20, #2E7D32);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 10px;
+    margin-top: 2px;
+  }
+
+  nav {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+
+  .nav-item {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #666;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+  }
+
+  .nav-item:hover {
+    color: #8B4513;
+    background: rgba(139, 69, 19, 0.08);
+  }
+
+  .nav-item.active {
+    color: #1B5E20;
+    font-weight: 600;
+    background: rgba(27, 94, 32, 0.1);
+  }
+
+  /* Main Content */
+  .main-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 60px 20px;
+  }
+
+  .page-title {
+    text-align: center;
+    font: 700 3.5rem 'Playfair Display', serif;
+    color: #8B4513;
+    margin-bottom: 20px;
+  }
+
+  .page-subtitle {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #1B5E20;
+    margin-bottom: 60px;
+    font-weight: 500;
+  }
+
+  /* Contact Info */
+  .contact-info {
+    background: #fff;
+    padding: 50px;
+    border-radius: 25px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    border-left: 6px solid #1B5E20;
+    margin-bottom: 50px;
+  }
+
+  .contact-info h2 {
+    font: 600 2.5rem 'Playfair Display', serif;
+    color: #8B4513;
+    margin-bottom: 35px;
+    text-align: center;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+
+  .info-item {
+    background: linear-gradient(135deg, #E8F5E8, #F1F8E9);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    border-left: 4px solid #1B5E20;
+    transition: transform 0.3s ease;
+  }
+
+  .info-item:hover {
+    transform: translateY(-5px);
+  }
+
+  .info-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    display: block;
+  }
+
+  .info-item h3 {
+    font: 600 1.4rem 'Playfair Display', serif;
+    color: #1B5E20;
+    margin-bottom: 15px;
+  }
+
+  .info-item p {
+    color: #666;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .info-item a {
+    color: #1B5E20;
+    font-weight: 600;
+  }
+
+  .info-item a:hover {
+    color: #8B4513;
+  }
+
+  /* Hours Section */
+  .hours-section {
+    background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+    padding: 50px;
+    border-radius: 25px;
+    margin: 50px 0;
+  }
+
+  .hours-section h2 {
+    font: 600 2.5rem 'Playfair Display', serif;
+    color: #8B4513;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .hours-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+
+  .hours-card {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+  }
+
+  .hours-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .hours-card h3 {
+    color: #1B5E20;
+    font-weight: 600;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+  }
+
+  .hours-card p {
+    color: #666;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .hours-card.special {
+    background: linear-gradient(135deg, #E8F5E8, #C8E6C9);
+    border: 2px solid #1B5E20;
+  }
+
+  .hours-card.special h3 {
+    color: #8B4513;
+  }
+
+  /* Map Section */
+  .map-section {
+    background: #fff;
+    padding: 50px;
+    border-radius: 25px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    margin: 50px 0;
+  }
+
+  .map-section h2 {
+    font: 600 2.5rem 'Playfair Display', serif;
+    color: #8B4513;
+    margin-bottom: 30px;
+  }
+
+  .map-placeholder {
+    background: linear-gradient(135deg, #E8F5E8, #C8E6C9);
+    height: 350px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1B5E20;
+    font-size: 1.3rem;
+    font-weight: 600;
+    border: 2px dashed #1B5E20;
+    margin-bottom: 20px;
+  }
+
+  .map-details {
+    background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 20px;
+  }
+
+  .map-details p {
+    color: #8B4513;
+    font-weight: 500;
+    font-size: 1.1rem;
+  }
+
+  /* Special Notice */
+  .special-notice {
+    background: linear-gradient(135deg, #E8F5E8, #C8E6C9);
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    margin: 50px 0;
+    border: 3px solid #1B5E20;
+  }
+
+  .special-notice h3 {
+    font: 600 2rem 'Playfair Display', serif;
+    color: #1B5E20;
+    margin-bottom: 20px;
+  }
+
+  .special-notice p {
+    color: #2E7D32;
+    font-weight: 500;
+    font-size: 1.2rem;
+    line-height: 1.6;
+  }
+
+  /* Quick Actions */
+  .quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+    margin: 50px 0;
+  }
+
+  .action-btn {
+    background: linear-gradient(135deg, #1B5E20, #4CAF50);
+    color: #fff;
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(27, 94, 32, 0.3);
+    text-decoration: none;
+  }
+
+  .action-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(27, 94, 32, 0.4);
+  }
+
+  .action-btn.secondary {
+    background: linear-gradient(135deg, #CD853F, #D2691E);
+    box-shadow: 0 8px 25px rgba(205, 133, 63, 0.3);
+  }
+
+  .action-btn.secondary:hover {
+    box-shadow: 0 15px 40px rgba(205, 133, 63, 0.4);
+  }
+
+  /* Footer */
+  footer {
+    margin: 60px 20px 40px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    body { padding-top: 120px; }
+    
+    header {
+      flex-direction: column;
+      padding: 15px 20px;
+      gap: 15px;
+    }
+
+    .logo-wrap { justify-content: center; }
+    
+    nav {
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .brand-name { font-size: 1.8rem; }
+    .page-title { font-size: 2.8rem; }
+    
+    .contact-info,
+    .hours-section,
+    .map-section {
+      padding: 35px 25px;
+    }
+    
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+    
+    .main-content { padding: 40px 20px; }
+  }
+
+  @media (max-width: 480px) {
+    body { padding-top: 140px; }
+    .brand-name { font-size: 1.6rem; }
+    header img { height: 40px; }
+    .page-title { font-size: 2.2rem; }
+    
+    .contact-info,
+    .hours-section,
+    .map-section,
+    .special-notice {
+      padding: 25px 20px;
+    }
+    
+    .info-item {
+      padding: 25px 20px;
+    }
+    
+  }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo-wrap">
+      <img src="logo/Anita's Bakers.png" alt="Anita's Bakers logo">
+      <div class="brand-info">
+        <div class="brand-name">Anita's Bakers</div>
+        <div class="veg-badge">🌿 100% Vegetarian  Excellence</div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="home.html" class="nav-item">🏠 Home</a>
+      <a href="Explore Menu.html" class="nav-item">🧾 Explore Menu</a>
+      <a href="about.html" class="nav-item">📖 About Us</a>
+      <a href="contact.html" class="nav-item active">📞 Contact</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <h1 class="page-title">Contact Us</h1>
+    <p class="page-subtitle">Visit Us or Get in Touch - We'd Love to Serve You!</p>
+
+    <!-- Special Notice -->
+    <div class="special-notice">
+      <h3>🌿 Pure Vegetarian Commitment</h3>
+      <p>All our products are 100% egg-free and made in a completely vegetarian kitchen. Perfect for your dietary preferences and celebrations!</p>
+    </div>
+
+    <!-- Contact Information -->
+    <div class="contact-info">
+      <h2>📍 How to Reach Us</h2>
+      <div class="contact-grid">
+        <div class="info-item">
+          <div class="info-icon">🏪</div>
+          <h3>Visit Our Bakery</h3>
+          <p>दत्त मंदिर जवळ नरसिंहपुर <br> Islampur, Maharashtra, 415409</p>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <h3>Call Us</h3>
+          <p>Main: <a href="tel:+919595997500">+91 9595997500</a><br>
+          Orders: <a href="tel:+91 9604720999">+91 9604720999</a><br>
+          WhatsApp: <a href="https://wa.me/9595997500">+91 9595997500</a></p>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">✉️</div>
+          <h3>Email Us</h3>
+          <p>General: <a href="mailto:anitasbakers17@gmail.com">anitasbakers17@gmail.com</a><br>
+        
+        </div>
+
+       <!-- Follow-us block with tap-to-open social apps -->
+<div class="info-item">
+  <div class="info-icon">🌐</div>
+  <h3>Follow&nbsp;Us</h3>
+
+  <!-- Each link opens the mobile app if present, otherwise the web page -->
+  <p>
+    📘 Facebook:
+    <a href="https://www.facebook.com/AnitasBakers"
+       target="_blank" rel="noopener" aria-label="Open Anita's Bakers on Facebook">
+       @AnitasBakers
+    </a><br>
+
+    📷 Instagram:
+    <a href="https://instagram.com/anitasbakers_official"
+       target="_blank" rel="noopener" aria-label="Open Anita's Bakers on Instagram">
+       @anitasbakers_official
+    </a><br>
+
+    🎥 YouTube:
+    <a href="https://youtube.com/@Anitasbakers-w5p"
+       target="_blank" rel="noopener" aria-label="Open Anita's Bakers on YouTube">
+       @Anitasbakers-w5p
+    </a>
+  </p>
+</div>
+
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+      <a href="tel:+919595997500" class="action-btn">📞 Call Now</a>
+      <a href="https://wa.me/9595997500" class="action-btn">💬 WhatsApp</a>
+      <a href="Explore Menu.html" class="action-btn secondary">🧾 View Menu</a>
+      <a href="https://www.google.com/maps/place/Anita's+Bakers%7C+Best+Bakery+Shop+in+Narsinghpur%7C+Best+Cake+Shop+in+Narsinghpur/@17.1350777,74.2613268,17z/data=!4m6!3m5!1s0x3bc175d043a96a19:0xfdc098159616e81f!8m2!3d17.1340574!4d74.2607012!16s%2Fg%2F11lmqhx7v5?entry=ttu&g_ep=EgoyMDI1MDczMC4wIKXMDSoASAFQAw%3D%3D" class="action-btn secondary">🗺️ Get Directions</a>
+    </div>
+
+    <!-- Hours Section -->
+    <div class="hours-section">
+      <h2>🕒 Operating Hours</h2>
+      <div class="hours-grid">
+        <div class="hours-card">
+          <h3>Monday - Sunday</h3>
+          <p>8:00 AM - 9:00 PM</p>
+        </div>
+        <div class="hours-card special">
+          <h3>🎉 Festival Days</h3>
+          <p>Extended hours during festivals<br>Special orders accepted</p>
+        </div>
+
+        <div class="hours-card">
+          <h3>📞 Phone Orders</h3>
+          <p>24/7 WhatsApp support<br>Advance orders recommended</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Map Section -->
+    <div class="map-section">
+  <h2>🗺️ Find Us</h2>
+  <div class="map-placeholder">
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3812.7215270998413!2d74.26132678751019!3d17.135077748217885!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc175d043a96a19%3A0xfdc098159616e81f!2sAnita&#39;s%20Bakers%7C%20Best%20Bakery%20Shop%20in%20Narsinghpur%7C%20Best%20Cake%20Shop%20in%20Narsinghpur!5e0!3m2!1sen!2sin!4v1754300328686!5m2!1sen!2sin" 
+      width="850" 
+      height="350" 
+      style="border: 100px;" 
+      allowfullscreen="" 
+      loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Anita's Bakers Location">
+    </iframe>
+  </div>
+</div>
+
+      <div class="map-details">
+        <p>🚗 Easy parking available • 🚌 Multiple bus routes nearby</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <h3 style="color: #1B5E20; font-family: 'Playfair Display', serif; margin-bottom: 10px;">🌿 Anita's Bakers Since 2024</h3>
+    <p style="color: #666; margin-bottom: 15px;">Always fresh, always vegetarian, always made with love</p>
+    <p>&copy; 2025 Anita's Bakers • <a href="home.html" style="color: #1B5E20; font-weight: 600;">Back to Home</a></p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us • Anita's Bakers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Rubik:wght@400;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+  /* Base Styles */
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: 'Rubik', sans-serif;
+    background: linear-gradient(135deg, #fffaf2 0%, #ffefd6 50%, #fff8e1 100%);
+    color: #333;
+    line-height: 1.6;
+    padding-top: 90px;
+    min-height: 100vh;
+  }
+  
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* Header */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+    padding: 14px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  header img {
+    height: 50px;
+    border-radius: 8px;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.1));
+  }
+
+  .brand-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand-name {
+    font: 400 2rem 'Great Vibes', cursive;
+    color: #8B4513;
+    line-height: 1;
+  }
+
+  .veg-badge {
+    background: linear-gradient(135deg, #1B5E20, #2E7D32);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 10px;
+    margin-top: 2px;
+  }
+
+  nav {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+
+  .nav-item {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #666;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+  }
+
+  .nav-item:hover {
+    color: #8B4513;
+    background: rgba(139, 69, 19, 0.08);
+  }
+
+  .nav-item.active {
+    color: #1B5E20;
+    font-weight: 600;
+    background: rgba(27, 94, 32, 0.1);
+  }
+
+  /* Main Content */
+  .main-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 60px 20px;
+  }
+
+  .page-title {
+    text-align: center;
+    font: 700 3.5rem 'Playfair Display', serif;
+    color: #8B4513;
+    margin-bottom: 20px;
+  }
+
+  .page-subtitle {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #1B5E20;
+    margin-bottom: 60px;
+    font-weight: 500;
+  }
+
+  .info-section {
+    background: #fff;
+    padding: 40px;
+    margin-bottom: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border-left: 6px solid #1B5E20;
+  }
+
+  .info-section h2 {
+    font: 600 2rem 'Playfair Display', serif;
+    color: #8B4513;
+    margin-bottom: 20px;
+  }
+
+  .info-section p {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 15px;
+    line-height: 1.7;
+  }
+
+  .highlight-box {
+    background: linear-gradient(135deg, #E8F5E8, #C8E6C9);
+    padding: 30px;
+    border-radius: 15px;
+    margin: 30px 0;
+    text-align: center;
+  }
+
+  .highlight-box h3 {
+    font: 600 1.8rem 'Playfair Display', serif;
+    color: #1B5E20;
+    margin-bottom: 15px;
+  }
+
+  .highlight-box p {
+    color: #2E7D32;
+    font-weight: 500;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin: 40px 0;
+  }
+
+  .info-card {
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease;
+  }
+
+  .info-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .info-card h3 {
+    font: 600 1.4rem 'Playfair Display', serif;
+    color: #8B4513;
+    margin-bottom: 15px;
+  }
+
+  .info-card p {
+    color: #666;
+    font-size: 1rem;
+  }
+
+  .contact-info {
+    background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    margin-top: 60px;
+  }
+
+  .contact-info h2 {
+    font: 700 2.5rem 'Playfair Display', serif;
+    color: #8B4513;
+    margin-bottom: 20px;
+  }
+
+  .contact-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+  }
+
+  .contact-item {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  .contact-item h4 {
+    color: #1B5E20;
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+  }
+
+  .contact-item p {
+    color: #666;
+    font-size: 0.95rem;
+  }
+
+  /* Footer */
+  footer {
+    margin: 60px 20px 40px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    body { padding-top: 120px; }
+    
+    header {
+      flex-direction: column;
+      padding: 15px 20px;
+      gap: 15px;
+    }
+
+    .logo-wrap { justify-content: center; }
+    
+    nav {
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .brand-name { font-size: 1.8rem; }
+    .page-title { font-size: 2.8rem; }
+    .info-section { padding: 25px; }
+    .main-content { padding: 40px 20px; }
+  }
+
+  @media (max-width: 480px) {
+    body { padding-top: 140px; }
+    .brand-name { font-size: 1.6rem; }
+    header img { height: 40px; }
+    .page-title { font-size: 2.2rem; }
+    .info-section { padding: 20px; }
+  }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo-wrap">
+      <img src="logo/Anita's Bakers.png" alt="Anita's Bakers logo">
+      <div class="brand-info">
+        <div class="brand-name">Anita's Bakers</div>
+        <div class="veg-badge">🌿 100% Vegetarian  Excellence</div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="home.html" class="nav-item">🏠 Home</a>
+      <a href="Explore Menu.html" class="nav-item">🧾 Explore Menu</a>
+      <a href="about.html" class="nav-item active">📖 About Us</a>
+      <a href="contact.html" class="nav-item">📞 Contact</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <h1 class="page-title">About Anita's Bakers</h1>
+    <p class="page-subtitle">Pure Vegetarian Excellence Since 2024</p>
+
+    <!-- Basic Information -->
+    <section class="info-section">
+      <h2>🌿 Who We Are</h2>
+      <p>Anita's Bakers is a premium vegetarian bakery dedicated to creating fresh, delicious baked goods without using any eggs or animal products. Founded in 2018, we have become the trusted choice for vegetarian families and communities.</p>
+      <p>Our bakery operates from a completely vegetarian kitchen with dedicated equipment, ensuring zero cross-contamination. Every product is baked fresh daily using traditional methods and the finest organic ingredients.</p>
+    </section>
+
+    <!-- Highlight Box -->
+    <div class="highlight-box">
+      <h3>🌱 100% Pure Vegetarian Promise</h3>
+      <p>Completely Egg-Free • No Animal Products • Fresh Daily • Certified Vegetarian Kitchen</p>
+    </div>
+
+    <!-- Information Grid -->
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>🍞 Our Products</h3>
+        <p>Fresh breads, eggless cakes, plant-based pastries, savory items, and seasonal specialties. All made with pure vegetarian ingredients and traditional baking methods.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>⏰ Fresh Daily</h3>
+        <p>We start baking at 8 AM every morning to ensure our products are fresh from the oven when you arrive. No preservatives, just natural goodness.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>🥇 Quality Standards</h3>
+        <p>Premium organic ingredients, small batch production, and time-tested recipes ensure exceptional quality and taste in every product we create.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>🤝 Community Focus</h3>
+        <p>Serving local vegetarian families, religious communities, and anyone who values ethical food choices. We're proud to be part of your celebrations.</p>
+      </div>
+    </div>
+
+    <!-- Mission Statement -->
+    <section class="info-section">
+      <h2>🎯 Our Mission</h2>
+      <p>To provide the finest vegetarian baked goods that prove plant-based baking can be just as delicious, if not more so, than traditional methods. We believe everyone deserves fresh, wholesome treats made with love and respect for all living beings.</p>
+      <p>Our commitment extends beyond just omitting eggs - we've created a complete vegetarian ecosystem where quality, taste, and ethical values come together in perfect harmony.</p>
+    </section>
+
+    <!-- Contact Information -->
+    <div class="contact-info">
+      <h2>📍 Visit Us</h2>
+      <div class="contact-details">
+        <div class="contact-item">
+          <h4>🏪 Location</h4>
+          <p> दत्त मंदिर जवळ नरसिंहपुर, Islampur, Maharashtra, 415409</p>
+        </div>
+
+        <div class="contact-item">
+          <h4>🕒 Hours</h4>
+          <p>Daily: 8:00 AM - 10:00 PM<br>Fresh baking starts at 6:00 AM</p>
+        </div>
+
+        <div class="contact-item">
+          <h4>📞 Contact</h4>
+          <p>Phone: +91 9595997500 & +91 9604720999 <br>Email: anitasbakers17@gmail.com</p>
+        </div>
+
+        <div class="contact-item">
+          <h4>🌿 Certification</h4>
+          <p>100% Vegetarian Certified<br>No Eggs • No Animal Products</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <h3 style="color: #1B5E20; font-family: 'Playfair Display', serif; margin-bottom: 10px;">🌿 Pure Vegetarian Since 2024</h3>
+    <p style="color: #666; margin-bottom: 15px;">Crafting delicious memories, one egg-free creation at a time</p>
+    <p>&copy; 2024 Anita's Bakers • <a href="home.html" style="color: #1B5E20; font-weight: 600;">Back to Home</a></p>
+  </footer>
+
+</body>
+</html>

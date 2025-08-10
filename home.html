@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Anita's Bakers – Premium All-Vegetarian Breads, Cakes & Pastries. Fresh, Pure & Made with Love Daily.">
+  <title>Anita's Bakers • Pure-Vegetarian Bakery</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Rubik:wght@400;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ---------- Base ---------- */
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:'Rubik',sans-serif;
+      background:linear-gradient(135deg,#fffaf2 0%,#ffefd6 50%,#fff8e1 100%);
+      color:#333;line-height:1.6;
+      padding-top: 90px; /* Add space for fixed header */
+    }
+    img{display:block;max-width:100%}
+    a{text-decoration:none;color:inherit}
+
+    /* ---------- Fixed Header with proper positioning ---------- */
+    header{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      background:rgba(255, 255, 255, 0.95);
+      backdrop-filter:blur(15px);
+      box-shadow:0 2px 20px rgba(0,0,0,0.1);
+      padding:12px 40px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      z-index:1000;
+      transition: all 0.3s ease;
+      min-height: 70px;
+    }
+
+    /* Logo Section - Fixed alignment */
+    .logo-wrap{
+      display:flex;
+      align-items:center;
+      gap:15px;
+      flex-shrink: 0;
+    }
+
+    header img{
+      height:50px;
+      width: auto;
+      filter:drop-shadow(0 2px 6px rgba(0,0,0,.1));
+      border-radius: 8px;
+    }
+
+    .brand-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .brand-name{
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem;
+      font-weight: 400;
+      color:#8B4513;
+      line-height: 1;
+      margin: 0;
+    }
+
+    .veg-badge{
+      background:linear-gradient(135deg,#1B5E20,#2E7D32);
+      color:#fff;
+      font-size:.65rem;
+      font-weight:600;
+      padding:3px 8px;
+      border-radius:10px;
+      letter-spacing:.3px;
+      white-space:nowrap;
+      margin-top: 2px;
+    }
+
+    /* Navigation - Fixed spacing and alignment */
+    nav{
+      display:flex;
+      align-items:center;
+      gap:20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-item{
+      display:flex;
+      align-items:center;
+      gap:6px;
+      font-size:.9rem;
+      font-weight:500;
+      color:#666;
+      padding:8px 12px;
+      border-radius:8px;
+      transition:all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .nav-item:hover{
+      color:#8B4513;
+      background:rgba(139,69,19,.1);
+      transform: translateY(-1px);
+    }
+
+    .nav-item .icon {
+      font-size: 1rem;
+    }
+
+    /* Search Input - Fixed styling */
+    .search-container {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    #searchInput{
+      padding:8px 16px;
+      width:220px;
+      border:1.5px solid #ddd;
+      border-radius:20px;
+      font-size:.85rem;
+      transition:all 0.3s ease;
+      background: white;
+      outline: none;
+    }
+
+    #searchInput:focus{
+      border-color:#8B4513;
+      box-shadow: 0 0 0 2px rgba(139, 69, 19, 0.1);
+    }
+
+    #searchInput::placeholder {
+      color: #999;
+    }
+
+    /* ---------- Hero Section - Fixed padding ---------- */
+    .hero{
+      height:100vh;
+      padding-top:0; /* Remove extra padding since body has padding-top */
+      background:linear-gradient(135deg,rgba(0,0,0,.6),rgba(139,69,19,.4)),
+                 url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=1500&q=80') center/cover;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:#fff;
+    }
+
+    .hero-box{
+      max-width:900px;
+      padding:60px;
+      background:rgba(255,255,255,.15);
+      border-radius:35px;
+      backdrop-filter:blur(25px);
+      margin: 20px;
+    }
+
+    .hero h1{
+      font:700 4.5rem 'Playfair Display',serif;
+      background:linear-gradient(45deg,#90C695,#4CAF50,#fff,#CD853F);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      margin-bottom: 20px;
+    }
+
+    .hero-sub{
+      font-size:1.4rem;
+      margin:15px 0;
+      color:#E8F5E8;
+      font-weight: 500;
+    }
+
+    .hero p{
+      font-size:1.2rem;
+      margin-bottom:35px;
+      opacity: 0.9;
+    }
+
+    .hero-btns{
+      display:flex;
+      gap:22px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:16px 32px;
+      border-radius:50px;
+      font-size:.9rem;
+      font-weight:700;
+      letter-spacing:.4px;
+      text-transform:uppercase;
+      color:#fff;
+      background:linear-gradient(135deg,#1B5E20,#4CAF50);
+      box-shadow:0 8px 25px rgba(27,94,32,.4);
+      transition:all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 12px 35px rgba(27,94,32,.6);
+    }
+
+    .btn.secondary{
+      background:linear-gradient(135deg,#CD853F,#D2691E);
+      box-shadow:0 8px 25px rgba(205,133,63,.4);
+    }
+
+    .btn.secondary:hover{
+      box-shadow:0 12px 35px rgba(205,133,63,.6);
+    }
+
+    /* ---------- Vegetarian Highlight ---------- */
+    .veg-highlight{
+      background:linear-gradient(135deg,#E8F5E8 0%,#C8E6C9 100%);
+      padding:40px 20px;
+      text-align:center;
+      border-top:3px solid #1B5E20;
+    }
+
+    .veg-row{
+      display:flex;
+      gap:30px;
+      justify-content:center;
+      flex-wrap:wrap;
+      align-items:center;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .veg-icon{
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      background:#1B5E20;
+      color:#fff;
+      font-size:2rem;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow: 0 4px 15px rgba(27, 94, 32, 0.3);
+    }
+
+    .veg-text {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .veg-text h3{
+      font:700 2.2rem 'Playfair Display',serif;
+      color:#1B5E20;
+      margin-bottom: 10px;
+    }
+
+    .veg-text p{
+      color:#2E7D32;
+      font-size:1.1rem;
+      font-weight:500;
+    }
+
+    /* ---------- Special Offer ---------- */
+    .offer{
+      background:linear-gradient(135deg,#FFF3E0 0%,#FFE0B2 50%,#FFCC80 100%);
+      padding:80px 20px;
+      text-align:center;
+    }
+
+    .offer-card{
+      background:#fff;
+      padding:50px;
+      border-radius:30px;
+      max-width:750px;
+      margin:0 auto;
+      box-shadow:0 20px 50px rgba(0,0,0,.1);
+    }
+
+    .offer-card h2{
+      font:700 2.2rem 'Playfair Display',serif;
+      color:#8B4513;
+      margin-bottom:18px;
+    }
+
+    .offer-card p{
+      font-size:1.05rem;
+      color:#555;
+    }
+
+    /* ---------- Products Section ---------- */
+    .section{
+      padding:100px 20px;
+      text-align:center;
+    }
+
+    .section h2{
+      font:700 3.4rem 'Playfair Display',serif;
+      color:#8B4513;
+    }
+
+    .section-sub{
+      font-size:1.1rem;
+      color:#1B5E20;
+      margin:12px 0 60px;
+    }
+
+    .products{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+      gap:45px;
+      max-width:1400px;
+      margin:0 auto;
+    }
+
+    .product{
+      background:#fff;
+      border-radius:28px;
+      overflow:hidden;
+      box-shadow:0 18px 42px rgba(0,0,0,.08);
+      transition:.4s;
+      position: relative;
+    }
+
+    .product:hover{
+      transform:translateY(-18px);
+    }
+
+    .veg-tag{
+      position:absolute;
+      top:15px;
+      right:15px;
+      background:#1B5E20;
+      color:#fff;
+      font-size:.7rem;
+      font-weight:600;
+      padding:4px 10px;
+      border-radius:18px;
+      letter-spacing:.4px;
+      z-index: 2;
+    }
+
+    .product img{
+      height:260px;
+      width:100%;
+      object-fit:cover;
+    }
+
+    .prod-info{
+      padding:28px;
+    }
+
+    .prod-info h3{
+      font:600 1.55rem 'Playfair Display',serif;
+      color:#8B4513;
+      margin-bottom:12px;
+    }
+
+    .prod-info p{
+      color:#666;
+      margin-bottom:18px;
+      font-size:.95rem;
+    }
+
+    .price{
+      display:inline-block;
+      padding:10px 24px;
+      border-radius:24px;
+      background:linear-gradient(135deg,#E8F5E8,#C8E6C9);
+      font-weight:700;
+      color:#1B5E20;
+      font-size:1.35rem;
+    }
+
+    /* ---------- Reviews Section ---------- */
+    .reviews{
+      background:linear-gradient(135deg,#E8F5E8 0%,#C8E6C9 50%,#A5D6A7 100%);
+      padding:80px 20px;
+      text-align:center;
+    }
+
+    .reviews h2{
+      font:700 3rem 'Playfair Display',serif;
+      color:#1B5E20;
+      margin-bottom:18px;
+    }
+
+    .reviews p.top{
+      font-size:1.15rem;
+      color:#2E7D32;
+      margin-bottom:48px;
+    }
+
+    .review-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+      gap:32px;
+      max-width:1200px;
+      margin:0 auto;
+    }
+
+    .review{
+      background:#fff;
+      border-radius:28px;
+      padding:32px;
+      box-shadow:0 16px 38px rgba(0,0,0,.1);
+      transition:.4s;
+    }
+
+    .review:hover{
+      transform:translateY(-15px);
+    }
+
+    .review p{
+      margin:18px 0;
+      color:#444;
+    }
+
+    .review strong{
+      color:#1B5E20;
+      font-size:1.05rem;
+    }
+
+    /* ---------- Footer ---------- */
+    footer{
+      background:linear-gradient(135deg,#2C1810,#3E2723,#1B5E20);
+      color:#fff;
+      text-align:center;
+      padding:80px 20px 40px;
+    }
+
+    footer h2{
+      font:700 3.4rem 'Playfair Display',serif;
+      color:#FFE082;
+      margin-bottom:24px;
+    }
+
+    .foot-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+      gap:36px;
+      max-width:1100px;
+      margin:40px auto;
+      text-align:left;
+    }
+
+    .foot-grid h3{
+      font-size:1.15rem;
+      color:#4CAF50;
+      text-transform:uppercase;
+      margin-bottom:12px;
+    }
+
+    .foot-grid p,.foot-grid a{
+      color:#E0E0E0;
+      font-size:.95rem;
+      margin-bottom:6px;
+    }
+
+    .foot-grid a:hover{
+      color:#4CAF50;
+    }
+
+    /* ---------- Responsive Design ---------- */
+    @media(max-width:1024px){
+      header{
+        padding: 12px 20px;
+      }
+      .nav-links{
+        gap: 15px;
+      }
+      #searchInput{
+        width: 180px;
+      }
+    }
+
+    @media(max-width:768px){
+      body {
+        padding-top: 120px; /* More space for stacked mobile header */
+      }
+
+      header{
+        flex-direction:column;
+        padding:15px 20px;
+        gap:15px;
+        min-height: auto;
+      }
+
+      .logo-wrap {
+        justify-content: center;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .nav-links{
+        flex-wrap:wrap;
+        gap:12px;
+        justify-content:center;
+      }
+
+      .nav-item{
+        font-size:.85rem;
+        padding:6px 10px;
+      }
+
+      .brand-name{
+        font-size:1.8rem;
+      }
+
+      .hero h1{
+        font-size:3.2rem;
+      }
+
+      .hero-box {
+        padding: 40px 30px;
+      }
+
+      .veg-row {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media(max-width:480px){
+      body {
+        padding-top: 140px;
+      }
+
+      .brand-name{
+        font-size:1.6rem;
+      }
+
+      header img{
+        height:40px;
+      }
+
+      .hero h1{
+        font-size:2.8rem;
+      }
+
+      .hero-box{
+        padding: 30px 20px;
+        margin: 10px;
+      }
+
+      .btn {
+        padding: 14px 24px;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fixed Header -->
+  <header>
+    <div class="logo-wrap">
+      <img src="logo/Anita's Bakers.png" alt="Anita's Bakers logo">
+      <div class="brand-info">
+        <div class="brand-name">Anita's Bakers</div>
+        <div class="veg-badge">🌿 100% Vegetarian Excellence</div>
+      </div>
+    </div>
+
+    <nav>
+      <div class="nav-links">
+        <a href="home.html" class="nav-item">
+          <span class="icon">🏠</span>
+          <span>Home</span>
+        </a>
+        <a href="Explore Menu.html" class="nav-item">
+          <span class="icon">🧁</span>
+          <span>Our Specialties</span>
+        </a>
+        <a href="about.html" class="nav-item">
+          <span class="icon">🌿</span>
+          <span>About Us</span>
+        </a>
+        <a href="contact.html" class="nav-item">
+          <span class="icon">📞</span>
+          <span>Contact</span>
+        </a>
+      </div>
+      
+    </nav>
+  </header>
+
+  <!-- Vegetarian Highlight -->
+  <section class="veg-highlight">
+    <div class="veg-row">
+      <div class="veg-icon">🌱</div>
+      <div class="veg-text">
+        <h3>100% Pure Vegetarian Kitchen</h3>
+        <p>Completely Egg-Free • No Animal Products • Fresh & Pure Ingredients</p>
+      </div>
+      <div class="veg-icon">🥕</div>
+    </div>
+  </section>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-box">
+      <h1>Pure Vegetarian Perfection</h1>
+      <div class="hero-sub">🌿 100% Egg-Free • Fresh Daily • Made with Love</div>
+      <p>Enjoy premium breads, cakes and pastries – totally free from eggs or animal products, baked fresh every single day.</p>
+      <div class="hero-btns">
+        <a href="Explore Menu.html" class="btn">Explore Menu</a>
+       <a href="contact.html" class="btn">order Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Special Offer -->
+  <!-- <section class="offer">
+    <div class="offer-card">
+      <h2>🌿 Weekend Special!</h2>
+      <p>Buy any two vegetarian cakes and get <strong>15% off</strong> a third. Perfect for celebrations that honour your values.</p>
+    </div>
+  </section>
+ -->
+  <!-- Products -->
+  <section class="section">
+    <h2>🌿 Pure Vegetarian Specialties</h2>
+    <p class="section-sub">Fresh • Egg-Free • Premium Quality</p>
+
+<div class="products">
+      <article class="product">
+        <span class="veg-tag">🌱 Pure Veg</span>
+        <img src="https://static.vecteezy.com/system/resources/previews/044/813/370/non_2x/bread-loaf-sliced-isolated-on-transparent-background-png.png" alt="Golden bread">
+        <div class="prod-info">
+          <h3>🍞 Bread</h3>
+          <span class="price">₹20 /30</span>
+        </div>
+      </article>
+       <article class="product">
+        <span class="veg-tag">🌱 Pure Veg</span>
+        <img src="https://pngimg.com/uploads/biscuit/biscuit_PNG95.png" alt="Biscuit">
+        <div class="prod-info">
+          <h3>🫓Biscuit</h3>
+          <span class="price">₹50</span>
+        </div>
+      </article>
+      <article class="product">
+        <span class="veg-tag">🌱 Pure Veg</span>
+        <img src="img\Khari.png" alt="Khari">
+        <div class="prod-info">
+          <h3>🥐Khari</h3>
+          <span class="price">₹60</span>
+        </div>
+      </article>
+       <article class="product">
+        <span class="veg-tag">🌱 Pure Veg</span>
+        <img src="img\tost.png" alt="Tost">
+        <div class="prod-info">
+          <h3>Toast</h3>
+          <span class="price">₹20/40</span>
+        </div>
+      </article>
+      <article class="product">
+        <span class="veg-tag">🌱 Pure Veg</span>
+        <img src="img\Ban pav.png" alt="Ban pav">
+        <div class="prod-info">
+          <h3>Pav Ladi</h3>
+          <span class="price">₹30/40</span>
+        </div>
+      </article>
+      <article class="product">
+        <span class="veg-tag">🌱 Pure Veg</span>
+        <img src="img\Pastry.png" alt="Pastry">
+        <div class="prod-info">
+          <h3>Pastry</h3>
+          <span class="price">₹30</span>
+        </div>
+      </article>
+      <article class="product">
+      <span class="veg-tag">🌱 Pure Veg</span>
+      <img src="img\mava cake.jpg" alt="Golden bread">
+      <div class="prod-info">
+        <h3>🍰 Mava Cake</h3>
+        <span class="price">₹125</span>
+      </div>
+    </article>
+    
+      <article class="product">
+        <span class="veg-tag">🌱 Pure Veg</span>
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Chocolate Cake">
+        <div class="prod-info">
+          <h3>🎂 Chocolate Cake</h3>
+          <span class="price">₹250</span>
+        </div>
+      </article>
+
+      <article class="product">
+        <span class="veg-tag">🌱 Pure Veg</span>
+        <img src="https://www.lifeloveandsugar.com/wp-content/uploads/2023/04/Homemade-Fresh-Strawberry-Cake1E.jpg" alt="Strawberry Cake">
+        <div class="prod-info">
+          <h3>🎂 Strawberry Cake</h3>
+          <span class="price">₹200</span>
+        </div>
+      </article>
+
+      <article class="product">
+        <span class="veg-tag">🌱 Pure Veg</span>
+        <img src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Blueberry Cake">
+        <div class="prod-info">
+          <h3>🎂 Blueberry Cake</h3>
+          <span class="price">₹200</span>
+        </div>
+      </article>
+
+      <article class="product">
+        <span class="veg-tag">🌱 Pure Veg</span>
+        <img src="https://tse2.mm.bing.net/th/id/OIP.g38gpR62-0hpW6UhcLa_BwHaGM?r=0&w=860&h=720&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Pineapple Cake">
+        <div class="prod-info">
+          <h3>🎂 Pineapple Cake</h3>
+          <span class="price">₹200</span>
+        </div>
+      </article>
+
+      <article class="product">
+        <span class="veg-tag">🌱 Pure Veg</span>
+        <img src="https://static.vecteezy.com/system/resources/previews/027/144/000/non_2x/delicious-black-forest-cake-decorated-with-fresh-cherries-on-background-png.png" alt="Black Forest Cake">
+        <div class="prod-info">
+          <h3>🎂 Black Forest Cake</h3>
+          <span class="price">₹200</span>
+        </div>
+      </article>
+
+      <article class="product">
+        <span class="veg-tag">🌱 Pure Veg</span>
+        <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Mix Fruit Cake">
+        <div class="prod-info">
+          <h3>🎂 Mix Fruit Cake</h3>
+          <span class="price">₹250</span>
+        </div>
+      </article>
+
+      <article class="product">
+        <span class="veg-tag">🌱 Pure Veg</span>
+        <img src="https://tse2.mm.bing.net/th/id/OIP.Khz2K9q32udMvejguhsx5wHaF9?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Red velvet Cake">
+        <div class="prod-info">
+          <h3>🎂 Red Velvet Cake</h3>
+          <span class="price">₹300</span>
+        </div>
+      </article>
+
+      <article class="product">
+        <span class="veg-tag">🌱 Pure Veg</span>
+        <img src="https://tse4.mm.bing.net/th/id/OIP.JowgE_7YHHJHXd1uEDWeMAHaE7?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Rasmali Cake">
+        <div class="prod-info">
+          <h3>🎂 Rasmali Cake</h3>
+          <span class="price">₹300</span>
+        </div>
+      </article>
+</div>
+  </section>
+  <!-- Reviews -->
+  <section class="reviews">
+    <h2>💬 What Customers Say</h2>
+    <p class="top">Real feedback from our vegetarian community</p>
+    <div class="review-grid">
+      <div class="review">
+        <div style="color:#ffd700;font-size:1.4rem">⭐⭐⭐⭐⭐</div>
+        <p>"The eggless chocolate cake is heavenly – perfect texture and unbelievable flavour."</p>
+        <strong>- Priya S.</strong>
+      </div>
+      <div class="review">
+        <div style="color:#ffd700;font-size:1.4rem">⭐⭐⭐⭐⭐</div>
+        <p>"Fresh bread every morning! Best vegetarian bakery in the city."</p>
+        <strong>- Rajesh M.</strong>
+      </div>
+      <div class="review">
+        <div style="color:#ffd700;font-size:1.4rem">⭐⭐⭐⭐⭐</div>
+        <p>"Flakiest croissants I've ever had – and totally plant-based!"</p>
+        <strong>- Meera K.</strong>
+      </div>
+    </div>
+  </section>
+  <!-- Footer -->
+  <footer>
+    <h2>Anita's Bakers</h2>
+    <div class="foot-grid">
+      <div>
+        <h3>🏪 Visit Us</h3>
+        <p>📍 दत्त मंदिर जवळ नरसिंहपुर, Islampur, Maharashtra, India, 415409 </p>
+        <p>🕒 Open Daily 8 AM – 10 PM</p>
+      </div>
+      <div>
+        <h3>📞 Contact</h3>
+        <p>Phone +91 9595997500 & +91 9604720999</p>
+        <p>Email anitasbakers17@gmail.com</p>
+      </div>
+      <div>
+        <h3>🌱 Our Promise</h3>
+        <p>100% Egg-Free Kitchen</p>
+        <p>No Animal Products</p>
+        <p>Fresh Ingredients</p>
+      </div>
+      <div>
+        <h3>🔗 Quick Links</h3>
+        <a href="home.html">Home</a><br>
+        <a href="Explore Menu.html">Menu</a><br>
+        <a href="about.html">About</a><br>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <p style="margin-top:35px;font-size:.95rem;color:#A5D6A7">&copy; 2024 Anita's Bakers. All rights reserved.</p>
+  </footer>
+</body>
+</html>

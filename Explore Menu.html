@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Anita's Bakers • Explore Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Rubik:wght@400;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+  /* ───────── Base ───────── */
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: 'Rubik', sans-serif;
+    background: linear-gradient(135deg, #fffaf2 0%, #ffefd6 50%, #fff8e1 100%);
+    color: #333;
+    line-height: 1.6;
+    padding-top: 90px;
+    min-height: 100vh;
+  }
+  
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* ───────── Header ───────── */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+    padding: 14px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+
+  header img {
+    height: 50px;
+    width: auto;
+    border-radius: 8px;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.1));
+  }
+
+  .brand-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand-name {
+    font: 400 2rem 'Great Vibes', cursive;
+    color: #8B4513;
+    line-height: 1;
+    margin: 0;
+  }
+
+  .veg-badge {
+    background: linear-gradient(135deg, #1B5E20, #2E7D32);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    padding: 3px 10px;
+    border-radius: 10px;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+
+  .nav-item {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #666;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-item:hover {
+    color: #8B4513;
+    background: rgba(139, 69, 19, 0.08);
+    transform: translateY(-1px);
+  }
+
+  .nav-item.active {
+    color: #1B5E20;
+    font-weight: 600;
+    background: rgba(27, 94, 32, 0.1);
+  }
+
+  /* ───────── Hero Banner ───────── */
+  .hero {
+    height: 50vh;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.6), rgba(139, 69, 19, 0.4)),
+                url('https://images.unsplash.com/photo-1579600165687-65d62fd7c840?auto=format&fit=crop&w=1500&q=80') center/cover;
+    text-align: center;
+    color: #fff;
+    padding: 0 20px;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.1);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+  }
+
+  .hero h1 {
+    font: 600 4rem 'Playfair Display', serif;
+    background: linear-gradient(45deg, #E8F5E8, #4CAF50, #fff, #CD853F);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 15px;
+  }
+
+  .hero p {
+    font-size: 1.2rem;
+    margin-top: 10px;
+    opacity: 0.95;
+    font-weight: 500;
+  }
+
+  /* ───────── Products Section ───────── */
+  .products {
+    max-width: 1400px;
+    margin: 80px auto 0;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+  }
+
+  .product {
+    background: #fff;
+    border-radius: 25px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid rgba(27, 94, 32, 0.05);
+    opacity: 0;
+    animation: cardLoad 0.6s ease forwards;
+  }
+
+  .product::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #1B5E20, #4CAF50, #2E7D32);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+  }
+
+  .product:hover {
+    transform: translateY(-20px) scale(1.02);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+  }
+
+  .product:hover::before {
+    transform: scaleX(1);
+  }
+
+  .veg-tag {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #1B5E20;
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 16px;
+    letter-spacing: 0.3px;
+    z-index: 5;
+    box-shadow: 0 3px 10px rgba(27, 94, 32, 0.3);
+  }
+
+  .product img {
+    height: 250px;
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .product:hover img {
+    transform: scale(1.05);
+  }
+
+  .prod-info {
+    padding: 30px;
+  }
+
+  .prod-info h3 {
+    font: 600 1.5rem 'Playfair Display', serif;
+    color: #8B4513;
+    margin-bottom: 12px;
+    transition: color 0.3s ease;
+  }
+
+  .product:hover .prod-info h3 {
+    color: #1B5E20;
+  }
+
+  .prod-info p {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 20px;
+    min-height: 60px;
+    line-height: 1.6;
+  }
+
+  .price {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #E8F5E8, #C8E6C9);
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: #1B5E20;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(27, 94, 32, 0.2);
+  }
+
+  .product:hover .price {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #C8E6C9, #A5D6A7);
+    box-shadow: 0 8px 25px rgba(27, 94, 32, 0.3);
+  }
+
+  /* ───────── Enhanced Footer ───────── */
+  footer {
+    margin: 100px 0 60px;
+    text-align: center;
+    font-size: 1rem;
+    color: #8B4513;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 248, 235, 0.9));
+    padding: 40px 20px;
+    border-radius: 20px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+  }
+
+  /* ───────── Responsive Design ───────── */
+  @media (max-width: 1024px) {
+    header {
+      padding: 12px 25px;
+    }
+    
+    nav {
+      gap: 20px;
+    }
+    
+    .products {
+      margin: 60px auto 0;
+    }
+  }
+
+  @media (max-width: 768px) {
+    body {
+      padding-top: 120px;
+    }
+
+    header {
+      flex-direction: column;
+      padding: 15px 20px;
+      gap: 15px;
+    }
+
+    .logo-wrap {
+      justify-content: center;
+    }
+
+    nav {
+      width: 100%;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-name {
+      font-size: 1.8rem;
+    }
+
+    .hero {
+      height: 40vh;
+      min-height: 300px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+    }
+
+    .hero-content {
+      padding: 30px 20px;
+    }
+
+    .products {
+      grid-template-columns: 1fr;
+      gap: 30px;
+      margin: 40px auto 0;
+    }
+  }
+
+  @media (max-width: 480px) {
+    body {
+      padding-top: 140px;
+    }
+
+    .brand-name {
+      font-size: 1.6rem;
+    }
+
+    header img {
+      height: 40px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+    }
+
+    .prod-info {
+      padding: 25px 20px;
+    }
+
+    .price {
+      font-size: 1.1rem;
+      padding: 10px 20px;
+    }
+  }
+
+  /* ───────── Loading Animation ───────── */
+  .product:nth-child(1) { animation-delay: 0.1s; }
+  .product:nth-child(2) { animation-delay: 0.2s; }
+  .product:nth-child(3) { animation-delay: 0.3s; }
+  .product:nth-child(4) { animation-delay: 0.4s; }
+  .product:nth-child(5) { animation-delay: 0.5s; }
+  .product:nth-child(6) { animation-delay: 0.6s; }
+  .product:nth-child(7) { animation-delay: 0.7s; }
+  .product:nth-child(8) { animation-delay: 0.8s; }
+  .product:nth-child(9) { animation-delay: 0.9s; }
+
+  @keyframes cardLoad {
+    from {
+      opacity: 0;
+      transform: translateY(30px) scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo-wrap">
+      <img src="logo/Anita's Bakers.png" alt="Anita's Bakers logo">
+      <div class="brand-info">
+        <div class="brand-name">Anita's Bakers</div>
+        <div class="veg-badge">🌿 100% Vegetarian  Excellence</div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="home.html" class="nav-item">🏠 Home</a>
+      <a href="Explore Menu.html" class="nav-item active">🧾 Explore Menu</a>
+      <a href="about.html" class="nav-item">📖 About</a>
+      <a href="contact.html" class="nav-item">📞 Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Explore Our Menu</h1>
+      <p>Hand-crafted, 100% vegetarian delicacies baked fresh every day with love and tradition.</p>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <div class="products">
+    <article class="product">
+      <span class="veg-tag">🌱 Pure Veg</span>
+      <img src="https://static.vecteezy.com/system/resources/previews/044/813/370/non_2x/bread-loaf-sliced-isolated-on-transparent-background-png.png" alt="Golden bread">
+      <div class="prod-info">
+        <h3>🍞 Bread</h3>
+        <p>Organic flour, natural yeast and slow fermentation create a crispy crust with a cloud-soft centre.</p>
+        <span class="price">₹20 /30</span>
+      </div>
+      
+    </article>
+      <article class="product">
+        <span class="veg-tag">🌱 Pure Veg</span>
+        <img src="https://pngimg.com/uploads/biscuit/biscuit_PNG95.png" alt="Biscuit">
+        <div class="prod-info">
+          <h3>🫓Biscuit</h3>
+          <p>Crunchy, buttery biscuits made with the finest ingredients. Perfect for tea time or snacking.</p>
+          <span class="price">₹50</span>
+        </div>
+      </article>
+      <article class="product">
+        <span class="veg-tag">🌱 Pure Veg</span>
+        <img src="img\Khari.png" alt="Khari">
+        <div class="prod-info">
+          <h3>🥐Khari</h3>
+          <p>Flaky, buttery pastry with a light crunch. Perfect for tea time or as a snack.</p>
+          <span class="price">₹60</span>
+        </div>
+      </article>
+      <article class="product">
+        <span class="veg-tag">🌱 Pure Veg</span>
+        <img src="img\tost.png" alt="Tost">
+        <div class="prod-info">
+          <h3>Toast</h3>
+          <span class="price">₹20/40</span>
+        </div>
+      </article>
+      <article class="product">
+        <span class="veg-tag">🌱 Pure Veg</span>
+        <img src="img\Ban pav.png" alt="Ban pav">
+        <div class="prod-info">
+          <h3>Pav Ladi</h3>
+          <span class="price">₹30/40</span>
+        </div>
+      </article>
+      <article class="product">
+        <span class="veg-tag">🌱 Pure Veg</span>
+        <img src="img\Pastry.png" alt="Pastry">
+        <div class="prod-info">
+          <h3>Pastry</h3>
+          <span class="price">₹30</span>
+        </div>
+      </article>
+    <article class="product">
+      <span class="veg-tag">🌱 Pure Veg</span>
+      <img src="img\mava cake.jpg" alt="Golden bread">
+      <div class="prod-info">
+        <h3>🍰 Mava Cake</h3>
+        <p>Rich, dense cake made with concentrated milk solids, cardamom, and ghee for authentic Indian sweetness.</p>
+        <span class="price">₹125</span>
+      </div>
+    </article>
+
+    <article class="product">
+      <span class="veg-tag">🌱 Pure Veg</span>
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Chocolate Cake">
+      <div class="prod-info">
+        <h3>🎂 Chocolate Cake</h3>
+        <p>Rich, moist chocolate sponge with decadent chocolate ganache frosting. Pure indulgence in every bite.</p>
+        <span class="price">₹250</span>
+      </div>
+    </article>
+
+    <article class="product">
+      <span class="veg-tag">🌱 Pure Veg</span>
+      <img src="https://www.lifeloveandsugar.com/wp-content/uploads/2023/04/Homemade-Fresh-Strawberry-Cake1E.jpg" alt="Strawberry Cake">
+      <div class="prod-info">
+        <h3>🎂 Strawberry Cake</h3>
+        <p>Fresh strawberry layers with light cream frosting. Sweet summer flavors in a perfect cake.</p>
+        <span class="price">₹200</span>
+      </div>
+    </article>
+
+    <article class="product">
+      <span class="veg-tag">🌱 Pure Veg</span>
+      <img src="https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Blueberry Cake">
+      <div class="prod-info">
+        <h3>🎂 Blueberry Cake</h3>
+        <p>Bursting with fresh blueberries in vanilla sponge. A delightful fruity treat for all occasions.</p>
+        <span class="price">₹200</span>
+      </div>
+    </article>
+
+    <article class="product">
+      <span class="veg-tag">🌱 Pure Veg</span>
+      <img src="https://tse2.mm.bing.net/th/id/OIP.g38gpR62-0hpW6UhcLa_BwHaGM?r=0&w=860&h=720&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Pineapple Cake">
+      <div class="prod-info">
+        <h3>🎂 Pineapple Cake</h3>
+        <p>Tropical pineapple chunks in moist vanilla cake. Brings sunshine to your special moments.</p>
+        <span class="price">₹200</span>
+      </div>
+    </article>
+
+    <article class="product">
+      <span class="veg-tag">🌱 Pure Veg</span>
+      <img src="https://static.vecteezy.com/system/resources/previews/027/144/000/non_2x/delicious-black-forest-cake-decorated-with-fresh-cherries-on-background-png.png" alt="Black Forest Cake">
+      <div class="prod-info">
+        <h3>🎂 Black Forest Cake</h3>
+        <p>Classic chocolate sponge with fresh cherries and whipped cream. Traditional German elegance.</p>
+        <span class="price">₹200</span>
+      </div>
+    </article>
+
+    <article class="product">
+      <span class="veg-tag">🌱 Pure Veg</span>
+      <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Mix Fruit Cake">
+      <div class="prod-info">
+        <h3>🎂 Mix Fruit Cake</h3>
+        <p>Colorful medley of seasonal fruits with light vanilla sponge. Perfect celebration centerpiece.</p>
+        <span class="price">₹250</span>
+      </div>
+    </article>
+
+    <article class="product">
+      <span class="veg-tag">🌱 Pure Veg</span>
+      <img src="https://tse2.mm.bing.net/th/id/OIP.Khz2K9q32udMvejguhsx5wHaF9?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Red velvet Cake">
+      <div class="prod-info">
+        <h3>🎂 Red Velvet Cake</h3>
+        <p>Striking red velvet sponge with smooth cream cheese frosting. Elegant and absolutely delicious.</p>
+        <span class="price">₹300</span>
+      </div>
+    </article>
+
+    <article class="product">
+      <span class="veg-tag">🌱 Pure Veg</span>
+      <img src="https://tse4.mm.bing.net/th/id/OIP.JowgE_7YHHJHXd1uEDWeMAHaE7?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Rasmali Cake">
+      <div class="prod-info">
+        <h3>🎂 Rasmali Cake</h3>
+        <p>Fusion delight combining traditional rasmalai flavors in modern cake form. Unique Indian dessert experience.</p>
+        <span class="price">₹300</span>
+      </div>
+    </article>
+  
+  </div>
+
+  <!-- Enhanced Footer -->
+  <footer>
+    <div style="margin-bottom: 20px;">
+      <h3 style="color: #1B5E20; font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 10px;">🌿 100% Pure Vegetarian</h3>
+      <p style="font-size: 0.9rem; color: #666;">All products are completely egg-free and made with pure vegetarian ingredients</p>
+    </div>
+    <div style="border-top: 1px solid rgba(139, 69, 19, 0.2); padding-top: 20px;">
+      &copy; 2024 Anita's Bakers • <a href="home.html" style="color: #1B5E20; font-weight: 600;">Back to Home</a>
+    </div>
+  </footer>
+
+</body>
+</html>
